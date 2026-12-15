@@ -1,0 +1,106 @@
+---
+import { SITE_TITLE } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="footer-inner">
+		<div class="footer-brand">
+			<a href="/" class="footer-wordmark">{SITE_TITLE}<span>.</span></a>
+			<p>Curiosity, clarity, and a closer look at what's next.</p>
+		</div>
+		<nav aria-label="Footer navigation">
+			<a href="/">Home</a>
+			<a href="/technology/">Technology</a>
+			<a href="/business/">Business</a>
+			<a href="/innovation/">Innovation</a>
+			<a href="/about/">About</a>
+		</nav>
+		<p class="copyright">&copy; {year} TechPulse · A Nia Studio publication.</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		background: var(--ink);
+		color: #f5f2e9;
+	}
+
+	.footer-inner {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 30px 60px;
+		align-items: end;
+		width: min(1200px, calc(100% - 64px));
+		margin: 0 auto;
+		padding: 45px 0 24px;
+		font-family: var(--font-sans);
+	}
+
+	.footer-wordmark {
+		color: #f5f2e9;
+		font-family: var(--font-display);
+		font-size: 1.8rem;
+		font-weight: 700;
+		letter-spacing: -0.07em;
+		text-decoration: none;
+	}
+
+	.footer-wordmark span {
+		color: #f0785d;
+	}
+
+	.footer-brand p {
+		margin: 8px 0 0;
+		color: #b9c0b9;
+		font-family: var(--font-display);
+		font-size: 0.9rem;
+		font-style: italic;
+	}
+
+	.site-footer nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 22px;
+	}
+
+	.site-footer nav a {
+		color: #e4e6df;
+		font-size: 0.72rem;
+		text-decoration: none;
+	}
+
+	.site-footer nav a:hover {
+		color: #f0785d;
+	}
+
+	.copyright {
+		grid-column: 1 / -1;
+		margin: 0;
+		padding-top: 18px;
+		border-top: 1px solid rgba(255, 255, 255, 0.16);
+		color: #aab3ab;
+		font-size: 0.64rem;
+		letter-spacing: 0.04em;
+	}
+
+	@media (max-width: 700px) {
+		.footer-inner {
+			width: calc(100% - 40px);
+			grid-template-columns: 1fr;
+			gap: 24px;
+			align-items: start;
+		}
+
+		.site-footer nav {
+			gap: 16px 21px;
+		}
+	}
+
+	@media (max-width: 540px) {
+		.footer-inner {
+			width: calc(100% - 36px);
+			padding-top: 36px;
+		}
+	}
+</style>
