@@ -35,6 +35,7 @@ const { category, description, intro } = Astro.props;
 const posts = (await getCollection('blog'))
 	.filter((post) => post.data.category === category)
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const [featuredPost, ...remainingPosts] = posts;
 ---
 
 <!doctype html>
@@ -60,9 +61,18 @@ const posts = (await getCollection('blog'))
 					<span class="story-count">{posts.length} {posts.length === 1 ? 'story' : 'stories'}</span>
 				</div>
 
-				{posts.length > 0 ? (
+				{featuredPost ? (
+					<article class="category-featured">
+						<p class="story-meta"><span class="category-label">Featured {category}</span><span><FormattedDate date={featuredPost.data.pubDate} /></span></p>
+						<h3><a href={`/blog/${featuredPost.id}/`}>{featuredPost.data.title}</a></h3>
+						<p class="story-description">{featuredPost.data.description}</p>
+						<a class="read-link" href={`/blog/${featuredPost.id}/`}>Read the story <span aria-hidden="true">→</span></a>
+					</article>
+				) : null}
+
+				{remainingPosts.length > 0 ? (
 					<div class="story-list">
-						{posts.map((post, index) => (
+						{remainingPosts.map((post, index) => (
 							<article class="story-card">
 								<span class="story-number">0{index + 1}</span>
 								<div class="story-copy">
@@ -86,9 +96,9 @@ const posts = (await getCollection('blog'))
 							</article>
 						))}
 					</div>
-				) : (
+				) : !featuredPost ? (
 					<p class="empty-state">New stories are on the way. Check back soon.</p>
-				)}
+				) : null}
 			</section>
 		</main>
 		<Footer />
@@ -169,6 +179,22 @@ const posts = (await getCollection('blog'))
 	.story-list {
 		border-top: 1px solid var(--line);
 	}
+
+	.category-featured {
+		margin: 0 0 28px;
+		padding: 28px;
+		background: var(--surface);
+	}
+
+	.category-featured h3 {
+		max-width: 760px;
+		margin: 0;
+		font: 400 clamp(1.8rem, 4vw, 3rem)/1.12 var(--font-display);
+		letter-spacing: -.045em;
+	}
+
+	.category-featured h3 a { color: var(--ink); text-decoration: none; }
+	.category-featured h3 a:hover { color: var(--accent); }
 
 	.story-card {
 		display: grid;
@@ -306,6 +332,7 @@ const posts = (await getCollection('blog'))
 			gap: 10px;
 			padding: 22px 0;
 		}
+		.category-featured { padding: 22px; }
 
 		.story-arrow {
 			width: 32px;

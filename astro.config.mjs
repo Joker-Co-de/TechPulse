@@ -1,3 +1,4 @@
+
 // @ts-check
 
 import mdx from '@astrojs/mdx';
@@ -11,6 +12,15 @@ import partytown from '@astrojs/partytown';
 export default defineConfig({
     site: 'https://example.com',
     integrations: [mdx(), sitemap(), react(), partytown()],
+
+    vite: {
+        server: {
+            allowedHosts: [
+                'applies-cruz-turning-wayne.trycloudflare.com'
+            ],
+        },
+    },
+
     fonts: [
         {
             provider: fontProviders.local(),

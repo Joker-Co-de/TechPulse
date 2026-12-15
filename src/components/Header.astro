@@ -24,7 +24,10 @@ const currentPath = Astro.url.pathname;
 		<a href="/technology/" aria-current={currentPath === '/technology/' ? 'page' : undefined}>Technology</a>
 		<a href="/business/" aria-current={currentPath === '/business/' ? 'page' : undefined}>Business</a>
 		<a href="/innovation/" aria-current={currentPath === '/innovation/' ? 'page' : undefined}>Innovation</a>
+		<a href="/blog/" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>All articles</a>
+		<a href="/contact/" aria-current={currentPath === '/contact/' ? 'page' : undefined}>Contact</a>
 		<a class="journal-link" href="/blog/">The journal <span aria-hidden="true">↗</span></a>
+		<a class="search-link" href="/blog/#search">Search</a>
 	</nav>
 </header>
 
@@ -148,6 +151,9 @@ const currentPath = Astro.url.pathname;
 		font-size: 0.67rem;
 	}
 
+	.category-nav .search-link { color: var(--muted); font-size: .67rem; }
+	.category-nav .search-link:hover { color: var(--accent); }
+
 	@media (max-width: 820px) {
 		.site-header {
 			width: calc(100% - 40px);
@@ -167,6 +173,7 @@ const currentPath = Astro.url.pathname;
 		.category-nav .journal-link {
 			margin-left: auto;
 		}
+		.category-nav .search-link { display: none; }
 	}
 
 	@media (max-width: 540px) {

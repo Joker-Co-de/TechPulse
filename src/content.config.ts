@@ -11,6 +11,8 @@ const blog = defineCollection({
 			title: z.string(),
 			description: z.string(),
 			category: z.enum(['Technology', 'Business', 'Innovation']).optional(),
+			author: z.string().optional(),
+			sources: z.array(z.object({ title: z.string(), url: z.string().url() })).optional(),
 			// Transform string to Date object
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
